@@ -1,5 +1,7 @@
 package repository;
 
+import model.Vertex;
+
 public interface VertexRepository {
-        public void addAdjacentVertex(VertexRepository vertex);
+        public void addAdjacentVertex(Vertex vertex);
 }

@@ -7,14 +7,14 @@ import java.util.List;
 
 public class Vertex implements VertexRepository {
     private int valorVertice;
-    private List<VertexRepository> adjacentVertices;
+    private List<Vertex> adjacentVertices;
     public Vertex(int valorVertice){
         this.valorVertice = valorVertice;
         this.adjacentVertices = new ArrayList<>();
     }
 
     @Override
-    public void addAdjacentVertex(VertexRepository vertex) {
+    public void addAdjacentVertex(Vertex vertex) {
         getAdjacentVertices().add(vertex);
     }
 
@@ -26,11 +26,11 @@ public class Vertex implements VertexRepository {
         this.valorVertice = valorVertice;
     }
 
-    public List<VertexRepository> getAdjacentVertices() {
+    public List<Vertex> getAdjacentVertices() {
         return adjacentVertices;
     }
 
-    public void setAdjacentVertices(List<VertexRepository> adjacentVertices) {
+    public void setAdjacentVertices(List<Vertex> adjacentVertices) {
         this.adjacentVertices = adjacentVertices;
     }
 }
