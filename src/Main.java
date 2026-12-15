@@ -3,6 +3,7 @@ import model.Vertex;
 
 public class Main{
     public static void main(String[] args) {
+        // Testes sintéticos sobre os métodos de busca em grafo.
         Vertex v1 = new Vertex(10);
         Vertex v2 = new Vertex(20);
         Vertex v3 = new Vertex(30);
@@ -17,8 +18,12 @@ public class Main{
         v3.addAdjacentVertex(v6);
 
         Graph graph = new Graph();
+        // Execução de teste sintético inicial sobre pesquisa em profundidade;
         graph.depthFirstTraversal(v1);
 
+        System.out.println(" ");
+        // Execução de teste sintético inicial sobre pesquisa em largura;
+        graph.breadthFirstTraversal(v1);
 
     }
 }

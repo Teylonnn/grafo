@@ -3,8 +3,7 @@ package model;
 import repository.GraphRepository;
 import repository.VertexRepository;
 
-import java.util.HashMap;
-import java.util.Map;
+import java.util.*;
 
 public class Graph implements GraphRepository {
 
@@ -28,7 +27,24 @@ public class Graph implements GraphRepository {
 
     @Override
     public void breadthFirstTraversal(Vertex vertex) {
+        Map<Vertex, Boolean> visitedVertices = new HashMap<>();
+        Queue<Vertex> vertexToVisit = new LinkedList<>();
 
+        visitedVertices.put(vertex, true);
+        vertexToVisit.add(vertex);
+
+        while(vertexToVisit.peek() != null){
+            Vertex currentVertex = vertexToVisit.remove();
+
+            System.out.println(currentVertex.getValorVertice());
+
+            for(Vertex adjacentVertex : currentVertex.getAdjacentVertices()){
+                if(!visitedVertices.containsKey(adjacentVertex)){
+                    visitedVertices.put(adjacentVertex, true);
+                    vertexToVisit.add(adjacentVertex);
+                }
+            }
+        }
     }
 
 }
