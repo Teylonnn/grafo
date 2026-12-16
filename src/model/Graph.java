@@ -125,7 +125,49 @@ public class Graph implements GraphRepository {
     }
 
     @Override
-    public Integer breadFirstSearch(Vertex vertex) {
-        return 0;
+    public Integer breadFirstSearch(Vertex vertex, Integer soughtValue) {
+        /*
+            <- Algoritmo da busca em largura ->
+            1 - Escolher um vértice aleatório do grafo;
+            2 - Demarcar o vértice inicial na tabela hash e pôr na fila;
+            3 - Iterar sobre os vértices da fila;
+            4 - Remover o 1º valor da fila e mandar para uma var auxiliar;
+            5 - Verificar se o valor da var auxiliar é igual ao procurado. Se sim, devolve o valor procurado;
+            6 - Caso contrário, iterar sobre os vértices adjacentes;
+            7 - Marcar o vértice adjacente como visitado e pôr na fila;
+            8 - Caso não encontrado, devolver nulo;
+        */
+
+        // Criação da tabela hash para gerenciar vértices já visitados junto com uma fila que organiza os vértices que ainda serão visitados;
+        Map<Vertex, Boolean> visitedVertices = new HashMap<>();
+        Queue<Vertex> vertexToVisit = new LinkedList<>();
+
+        // Demarcação inicial do vértice na tabela hash junto com adição na fila;
+        visitedVertices.put(vertex, true);
+        vertexToVisit.add(vertex);
+
+        // Loop principal que itera sobre vértices que estão dentro da fila;
+        // Passos:
+        // 1 - Remove um vértice da fila e fazer ser o atual;
+        // 2 - Verificar se o valor do vértice atual bate com o procurado. Se sim, devolve o valor;
+        // 3 - Iterar sobre os vértices adjacentes do vértice atual;
+        // 4 - Se o vértice já foi visitado, salta iteração;
+        // 5 - Caso contrário, adiciona-o a tabela hash e manda para dentro da fila;
+        while(vertexToVisit.peek() != null){
+            Vertex currentVertex = vertexToVisit.remove();
+
+            if(currentVertex.getValorVertice() == soughtValue){
+                return currentVertex.getValorVertice();
+            }
+
+            for(Vertex adjacentVertex : currentVertex.getAdjacentVertices()){
+                if(visitedVertices.get(adjacentVertex) == null){
+                    visitedVertices.put(adjacentVertex, true);
+                    vertexToVisit.add(adjacentVertex);
+                }
+            }
+        }
+
+        return null;
     }
 }

@@ -29,5 +29,9 @@ public class Main{
 
         System.out.println(graph.depthFirstSearch(v1, 40));
 
+        System.out.println(" ");
+
+        System.out.println(graph.breadFirstSearch(v1, 40));
+
     }
 }

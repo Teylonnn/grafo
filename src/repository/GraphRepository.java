@@ -16,5 +16,5 @@ public interface GraphRepository {
     // Função auxiliar que não tem tabela hash, mas instância ela chamando a função que recebe a tabela hash.
     public Integer depthFirstSearch(Vertex vertex,  Integer soughtValue);
     // Função base do busca em largura;
-    public Integer breadFirstSearch(Vertex vertex);
+    public Integer breadFirstSearch(Vertex vertex, Integer soughtValue);
 }
