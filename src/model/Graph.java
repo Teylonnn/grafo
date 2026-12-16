@@ -70,4 +70,62 @@ public class Graph implements GraphRepository {
         }
     }
 
+    @Override
+    public Integer depthFirstSearch(Vertex vertex, Map<Vertex, Boolean> visitedVertices, Integer soughtValue) {
+        /*
+           <- Algoritmo da busca em profundidade ->
+            1 - Escolher um vértice aleatório do grafo;
+            2 - Adicionar vértice inicial na tabela hash;
+            3 - Verificar se o valor do vértice inicial é igual ao valor procurando, devolvendo o valor caso verdade;
+            4 - Iterar sobre os vértices adjacentes;
+            5 - Verificar se o vértice adjacente já foi visitado; Se sim, salta iteração;
+            6 - Verificar se o valor procurado e igual ao valor do vértice adjacente; Se sim, devolve o valor;
+            7 - Criar uma várivel auxiliar que irá receber da chamada recursiva;
+            8 - Verificar se o retorno da função é válido, retorne o valor caso verdade;
+            9 - Nada encontrado, devolve nulo;
+        */
+
+        // Demarcar o vértical inicial como visitado na tabela hash para evitar ficar preso em ciclos;
+        visitedVertices.put(vertex, true);
+
+        // Verificação sobre o vértice inicial para aferir se o valor bate com o procurado. Se sim, devolve o valor do vértice;
+        if(vertex.getValorVertice() == soughtValue){
+            return vertex.getValorVertice();
+        }
+
+        // Loop principal que itera sobre os vértices adjacentes do vértice atual;
+        // Passos:
+        // 1 - Averiguar se o vértice adjacente já foi visitado. Se sim, salta a iteração;
+        // 2 - Averiguar se o valor do vértice adjacente é igual ao procurado. Se sim, devolve o valor;
+        // 3 - Usar uma var auxiliar que recebe o retorno da chamada recursiva;
+        // 4 - Se o retorno for válido, devolve o valor. Caso contrário, itera até não ter mais vértices a visitar;
+        // 5 - Caso não encontrado, devolve nulo;
+        for(int i = 0; i < vertex.getAdjacentVertices().size(); i++){
+            if((visitedVertices.get(vertex.getAdjacentVertices().get(i))) != null){
+                continue;
+            }
+
+            if(vertex.getAdjacentVertices().get(i).getValorVertice() == soughtValue){
+                return vertex.getAdjacentVertices().get(i).getValorVertice();
+            }
+
+            Integer auxSoughtValue = depthFirstSearch(vertex.getAdjacentVertices().get(i), visitedVertices, soughtValue);
+
+            if(auxSoughtValue != null){
+                return auxSoughtValue;
+            }
+        }
+
+        return null;
+    }
+
+    @Override
+    public Integer depthFirstSearch(Vertex vertex, Integer soughtValue) {
+        return depthFirstSearch(vertex, new HashMap<>(),soughtValue );
+    }
+
+    @Override
+    public Integer breadFirstSearch(Vertex vertex) {
+        return 0;
+    }
 }

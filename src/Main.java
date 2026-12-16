@@ -25,5 +25,9 @@ public class Main{
         // Execução de teste sintético inicial sobre pesquisa em largura;
         graph.breadthFirstTraversal(v1);
 
+        System.out.println(" ");
+
+        System.out.println(graph.depthFirstSearch(v1, 40));
+
     }
 }
