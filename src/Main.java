@@ -1,5 +1,12 @@
 import model.Graph;
 import model.Vertex;
+import model.WeightedGraph;
+import model.WeightedVertex;
+
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
 
 public class Main{
     public static void main(String[] args) {
@@ -32,6 +39,47 @@ public class Main{
         System.out.println(" ");
 
         System.out.println(graph.breadFirstSearch(v1, 40));
+
+        System.out.println(" ");
+
+        WeightedVertex atlanta = new WeightedVertex("Atlanta");
+        WeightedVertex boston= new WeightedVertex("Boston");
+        WeightedVertex chicago = new WeightedVertex("Chicago");
+        WeightedVertex denver = new WeightedVertex("Denver");
+        WeightedVertex elPaso = new WeightedVertex("El Paso");
+
+        atlanta.addAdjacentVertex(boston, 100);
+        atlanta.addAdjacentVertex(denver, 160);
+        boston.addAdjacentVertex(chicago, 120);
+        boston.addAdjacentVertex(denver, 180);
+        chicago.addAdjacentVertex(elPaso, 80);
+        denver.addAdjacentVertex(chicago, 40);
+        denver.addAdjacentVertex(elPaso, 140);
+
+        WeightedGraph grafoPonderado = new WeightedGraph();
+        Map<String, Integer> tabelaDePrecoMaisBaratos = new HashMap<>();
+        List<String> caminhoMaisCurto = new ArrayList<>();
+
+        caminhoMaisCurto = grafoPonderado.dikAndShortestPath(atlanta, elPaso);
+
+        System.out.println(caminhoMaisCurto);
+
+
+        /*
+        *   atlanta = City.new("Atlanta")
+            boston = City.new("Boston")
+            chicago = City.new("Chicago")
+            denver = City.new("Denver")
+            el_paso = City.new("El Paso")
+            atlanta.add_route(boston, 100)
+            atlanta.add_route(denver, 160)
+            boston.add_route(chicago, 120)
+            boston.add_route(denver, 180)
+            chicago.add_route(el_paso, 80)
+            denver.add_route(chicago, 40)
+            denver.add_route(el_paso, 140)
+        *
+        * */
 
     }
 }
